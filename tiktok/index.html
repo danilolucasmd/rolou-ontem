@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conectar TikTok</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <h1>Conectar <span>TikTok</span></h1>
+  <p id="msg">Nenhum código recebido.</p>
+  <p><code id="code" style="word-break: break-all"></code></p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code");
+  if (code) {
+    document.getElementById("msg").textContent = "Copie este código e cole no terminal:";
+    document.getElementById("code").textContent = code;
+  } else if (q.get("error")) {
+    document.getElementById("msg").textContent = "O TikTok recusou o acesso: " + (q.get("error_description") || q.get("error"));
+  }
+</script>
+</body>
+</html>
